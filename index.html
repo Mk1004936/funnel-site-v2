@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="15 qualified booked appointments in 30 days for US residential roofing companies. Storm-targeted ads, not generic roofing campaigns.">
+  <title>Qualified Appointments for Residential Roofers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #0a0a0b;
+      --bg-raised: #111114;
+      --bg-card:   #17171b;
+      --text:      #f0f0f2;
+      --muted:     #8a8a98;
+      --dim:       #52525e;
+      --gold:      #c9a227;
+      --gold-hi:   #e4c04a;
+      --gold-glow: rgba(201,162,39,0.13);
+      --gold-line: rgba(201,162,39,0.25);
+      --border:    rgba(255,255,255,0.07);
+      --radius:    14px;
+      --max:       52rem;
+      --pad:       clamp(1.25rem, 5vw, 2rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem);
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      background-image: radial-gradient(ellipse 110% 55% at 50% -5%, rgba(201,162,39,0.07) 0%, transparent 60%);
+      -webkit-font-smoothing: antialiased;
+      text-align: center;
+    }
+
+    /* ── Layout ── */
+    .wrap {
+      max-width: calc(var(--max) + var(--pad) * 2);
+      margin: 0 auto;
+      padding-left: var(--pad);
+      padding-right: var(--pad);
+    }
+
+    section { padding: clamp(4rem, 11vw, 7rem) 0; }
+
+    .divider { height: 1px; background: var(--border); }
+
+    /* ── Eyebrow ── */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+      margin: 0;
+      padding: clamp(3.5rem, 10vw, 6rem) clamp(1.5rem, 6vw, 3rem);
+      text-align: center;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(to bottom,  #0a0a0b 0%, transparent 20%, transparent 70%, #0a0a0b 100%),
+        linear-gradient(to right,   #0a0a0b 0%, transparent 20%, transparent 80%, #0a0a0b 100%),
+        rgba(10,10,11,0.25);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 40rem;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 1.2rem + 4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.1rem;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--gold-hi);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+      color: var(--muted);
+      max-width: 46ch;
+      margin: 0 auto 2.25rem;
+      line-height: 1.65;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-aside { font-size: 0.78rem; color: var(--dim); }
+
+    .vsl-wrap {
+      margin: 0 auto 2rem;
+      max-width: 38rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+    .hero-sub em { font-style: normal; color: var(--gold-hi); font-weight: 600; }
+
+    /* ── Button ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0.85rem 2.2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+      color: #0a0a0b;
+      background: linear-gradient(160deg, var(--gold-hi) 0%, var(--gold) 100%);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 22px rgba(201,162,39,0.22), 0 1px 0 rgba(255,255,255,0.1) inset;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(201,162,39,0.32); }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* ── Section headings ── */
+    h2 {
+      font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 0.7rem;
+    }
+
+    .section-sub {
+      font-size: clamp(0.93rem, 0.88rem + 0.25vw, 1.05rem);
+      color: var(--muted);
+      max-width: 48ch;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+    }
+
+    /* ── HOW WE DO IT — toned down ── */
+    #what { opacity: 0.9; }
+    #what h2 { font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem); }
+
+    .cards {
+      display: grid;
+      gap: 0.8rem;
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+    @media (min-width: 560px) { .cards { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+    }
+
+    .card-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      opacity: 0.8;
+      margin-bottom: 0.7rem;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card h3 {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .callout {
+      margin-top: 1.1rem;
+      padding: 1.25rem 1.5rem;
+      border-left: 2px solid var(--gold);
+      background: var(--bg-raised);
+      border-radius: 0 10px 10px 0;
+      text-align: left;
+    }
+    .callout-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .callout p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── WHO IT'S FOR — prominent ── */
+    #who {
+      background: var(--bg-raised);
+      border-top: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    #who h2 { font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.2rem); }
+
+    .who-grid {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+    @media (min-width: 500px) { .who-grid { grid-template-columns: 1fr 1fr; } }
+
+    .who-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1.15rem 1.3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .who-check {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-line);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gold-hi);
+      margin-top: 0.1rem;
+    }
+
+    .who-item p { font-size: 0.92rem; color: var(--muted); line-height: 1.55; }
+    .who-item p strong { color: var(--text); font-weight: 600; }
+
+    .not-for {
+      margin-top: 1.4rem;
+      padding: 1.15rem 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(0,0,0,0.2);
+      text-align: left;
+    }
+    .not-for-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 0.45rem;
+    }
+    .not-for p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── PROMISE — most prominent ── */
+    #proof h2 { font-size: clamp(1.6rem, 1.2rem + 2vw, 2.5rem); }
+
+    .stats {
+      display: grid;
+      gap: 0.85rem;
+      grid-template-columns: 1fr;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 460px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+
+    .stat {
+      padding: 2rem 1rem;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+    }
+    .stat-num {
+      font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+      font-weight: 700;
+      color: var(--gold-hi);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .guarantee {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+      padding: 1.5rem 1.6rem;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius);
+      text-align: left;
+    }
+    .guarantee-badge {
+      flex-shrink: 0;
+      width: 2.4rem;
+      height: 2.4rem;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #0a0a0b;
+      font-weight: 700;
+    }
+    .guarantee-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold-hi);
+      margin-bottom: 0.35rem;
+    }
+    .guarantee-text p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── CTA — most prominent ── */
+    #cta {
+      padding-bottom: clamp(4rem, 11vw, 7rem);
+      position: relative;
+    }
+
+    #cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(201,162,39,0.06), transparent 70%);
+      pointer-events: none;
+    }
+
+    #cta .wrap { position: relative; }
+
+    #cta h2 {
+      font-size: clamp(1.7rem, 1.2rem + 2.5vw, 2.75rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-sub {
+      font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+      color: var(--muted);
+      max-width: 40ch;
+      margin: 0 auto 2.25rem;
+      line-height: 1.65;
+    }
+
+    .cta-note {
+      margin-top: 1.1rem;
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <section id="hero" aria-labelledby="hero-title">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Residential Roofing · US</span>
+      <h1 id="hero-title">Fill your calendar with qualified homeowners. Not <em>hope. Not referrals.</em></h1>
+      <p class="hero-sub">For roofing companies with <em>3–10 employees</em> who are done betting the business on word of mouth.<br><br><em>15 qualified appointments</em> in your first <em>30 days.</em> Or we <em>work for free</em> until we hit it.</p>
+      <div class="hero-cta-group">
+        <a class="btn" href="https://calendly.com/musakhana/discovery-call" target="_blank" rel="noopener noreferrer">Book Now</a>
+        <span class="hero-aside">No commitment · 20 min</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW WE DO IT ── -->
+  <section id="what" aria-labelledby="what-title">
+    <div class="wrap">
+      <span class="eyebrow">How we do it</span>
+      <h2 id="what-title">A system built to fill your calendar. Not flood you with junk leads.</h2>
+      <p class="section-sub">Every step is designed to get you in front of homeowners who actually need a roofer right now.</p>
+      <div class="cards">
+        <div class="card">
+          <span class="card-num">01</span>
+          <h3>Audit &amp; Creative</h3>
+          <p>We audit your online presence and analyse your local competitors to find the gaps. Then we build ad creatives with hooks and copy proven to stop roofing customers mid-scroll.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">02</span>
+          <h3>Precision Targeting</h3>
+          <p>We set up precise targeting aimed at homeowners in your specific service area. Your budget reaches the people most likely to need a new roof right now.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">03</span>
+          <h3>Qualified Leads Only</h3>
+          <p>We launch your campaign with a qualification form that filters every lead by budget and roof damage. You only speak to people who actually need a roofer right now.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">04</span>
+          <h3>Weekly Optimisation</h3>
+          <p>Every qualified lead lands directly in your inbox ready to call. We monitor and optimise your campaign weekly based on cost per lead and appointment quality.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">Our secret</div>
+        <p>We don't run generic roofing ads and hope for the best. We track recent storm activity across your service area and launch targeted campaigns in the exact neighbourhoods that just got hit. A homeowner staring at storm damage is not a cold lead. They are actively looking for a roofer right now. We get you in front of them before your competitors even know the storm happened.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── WHO IT'S FOR ── -->
+  <section id="who" aria-labelledby="who-title">
+    <div class="wrap">
+      <span class="eyebrow">Who it's for</span>
+      <h2 id="who-title">Built for growing residential roofing companies.</h2>
+      <p class="section-sub">Roofing companies in the US with 3 to 10 employees who are tired of relying on referrals and word of mouth to keep their calendar full.</p>
+      <div class="who-grid">
+        <div class="who-item">
+          <span class="who-check" aria-hidden="true">✓</span>
+          <p><strong>US-based residential roofer.</strong> You work with homeowners on $10k–$15k jobs, not commercial contracts</p>
+        </div>
+        <div class="who-item">
+          <span class="who-check" aria-hidden="true">✓</span>
+          <p><strong>3 to 10 employees.</strong> You're growing but tired of an unpredictable pipeline that dries up without warning</p>
+        </div>
+        <div class="who-item">
+          <span class="who-check" aria-hidden="true">✓</span>
+          <p><strong>Ready to invest $1,000/month in ads.</strong> Committed to building a real, predictable system for new business</p>
+        </div>
+        <div class="who-item">
+          <span class="who-check" aria-hidden="true">✓</span>
+          <p><strong>Done with referral roulette.</strong> You want a system that brings in jobs consistently, not a prayer that someone's neighbour calls</p>
+        </div>
+      </div>
+      <div class="not-for">
+        <div class="not-for-label">Not for you if:</div>
+        <p>You cannot commit to a minimum $1,000 monthly ad budget, you're expecting 100 leads overnight, or you want to micromanage the process and bypass the system we build for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── OUR PROMISE ── -->
+  <section id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <span class="eyebrow">Our promise</span>
+      <h2 id="proof-title">15 qualified appointments in your first 30 days.</h2>
+      <p class="section-sub">Starting on a $1,000 ad budget. Scaling to 35+ qualified appointments every month after that.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Qualified appointments in your first 30 days</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">35+</div>
+          <div class="stat-label">Qualified appointments per month at $3k–$5k scale</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">$1k</div>
+          <div class="stat-label">Starting ad budget to prove the system works</div>
+        </div>
+      </div>
+      <div class="guarantee">
+        <div class="guarantee-badge" aria-hidden="true">✦</div>
+        <div class="guarantee-text">
+          <strong>Our guarantee</strong>
+          <p>If we do not deliver 15 qualified appointments in your first 30 days, we work for free until we do. No excuses. No hidden clauses. You have zero financial risk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── CTA ── -->
+  <section id="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <span class="eyebrow">Get started</span>
+      <h2 id="cta-title">Ready to fill your calendar?</h2>
+      <p class="cta-sub">Pick a time on Calendly. We'll map your market and see if the fit is right. No pitch, no pressure.</p>
+      <a class="btn" href="https://calendly.com/musakhana/discovery-call" target="_blank" rel="noopener noreferrer">Book Now</a>
+      <p class="cta-note">Free 20-min call · No commitment · We map your market live</p>
+    </div>
+  </section>
+
+</body>
+</html>
